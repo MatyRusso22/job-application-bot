@@ -1,0 +1,58 @@
+{
+  "_INSTRUCCIONES": "Reemplazá todos los campos de este archivo con tus datos reales. Ver README.md sección 'Puesta en marcha' — lo más fácil es pedirle a Claude que te arme este archivo a partir de tu CV en PDF/Word.",
+
+  "nombre": "TU NOMBRE COMPLETO",
+  "titulo": "TU TÍTULO PROFESIONAL (ej: ABOGADA - ESPECIALISTA EN DERECHO LABORAL)",
+  "tagline": "TU FRASE DESCRIPTIVA CORTA (ej: DERECHO LABORAL - NEGOCIACIÓN COLECTIVA - COMPLIANCE)",
+  "telefono": "+54 9 11 0000-0000",
+  "email": "tu.email@ejemplo.com",
+  "ubicacion": "Tu Ciudad, Provincia",
+  "resumen": [
+    "Primer párrafo de tu resumen profesional: quién sos, tu especialidad, tu experiencia principal.",
+    "Segundo párrafo: cómo trabajás, tus fortalezas, qué te interesa profesionalmente."
+  ],
+  "experiencia": [
+    {
+      "id": "trabajo_actual",
+      "empresa": "NOMBRE DE LA EMPRESA/ESTUDIO",
+      "puesto": "Tu puesto",
+      "fecha": "MES AÑO - ACTUALIDAD",
+      "bullets": [
+        "Descripción de tarea/logro 1",
+        "Descripción de tarea/logro 2"
+      ]
+    },
+    {
+      "id": "trabajo_anterior",
+      "empresa": "EMPRESA ANTERIOR",
+      "puesto": "Tu puesto anterior",
+      "fecha": "MES AÑO - MES AÑO",
+      "bullets": [
+        "Descripción de tarea/logro 1",
+        "Descripción de tarea/logro 2"
+      ]
+    }
+  ],
+  "habilidades": [
+    "Habilidad/competencia 1",
+    "Habilidad/competencia 2",
+    "Habilidad/competencia 3",
+    "Habilidad/competencia 4",
+    "Habilidad/competencia 5"
+  ],
+  "tecnologias": [
+    "Herramienta/software 1", "Herramienta/software 2", "Herramienta/software 3"
+  ],
+  "educacion": {
+    "anios": "AAAA - AAAA",
+    "titulo": "Tu título universitario - Institución"
+  },
+  "idiomas": [
+    {"idioma": "Español", "nivel": "Nativo"},
+    {"idioma": "Inglés", "nivel": "Tu nivel real"}
+  ],
+  "certificaciones": [
+    {"nombre": "Nombre certificación 1", "institucion": "Institución que la emitió"},
+    {"nombre": "Nombre certificación 2", "institucion": "Institución que la emitió"}
+  ]
+}

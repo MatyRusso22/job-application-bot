@@ -1,0 +1,43 @@
+{
+  "_INSTRUCTIONS": "Replace every field in this file with your real data. See README.md 'Getting started' section — easiest way is to ask Claude to build this file from your existing CV (PDF/Word).",
+
+  "nombre": "YOUR FULL NAME",
+  "titulo": "YOUR PROFESSIONAL TITLE",
+  "tagline": "YOUR SHORT DESCRIPTIVE TAGLINE",
+  "telefono": "+54 9 11 0000-0000",
+  "email": "your.email@example.com",
+  "ubicacion": "Your City, Country",
+  "resumen": [
+    "First paragraph of your professional summary.",
+    "Second paragraph: how you work, your strengths, your interests."
+  ],
+  "experiencia": [
+    {
+      "id": "current_job",
+      "empresa": "COMPANY NAME",
+      "puesto": "Your role",
+      "fecha": "MONTH YEAR - PRESENT",
+      "bullets": [
+        "Task/achievement description 1",
+        "Task/achievement description 2"
+      ]
+    }
+  ],
+  "habilidades": [
+    "Skill 1", "Skill 2", "Skill 3"
+  ],
+  "tecnologias": [
+    "Tool/software 1", "Tool/software 2"
+  ],
+  "educacion": {
+    "anios": "YYYY - YYYY",
+    "titulo": "Your degree - Institution"
+  },
+  "idiomas": [
+    {"idioma": "Spanish", "nivel": "Native"},
+    {"idioma": "English", "nivel": "Your real level"}
+  ],
+  "certificaciones": [
+    {"nombre": "Certification name", "institucion": "Issuing institution"}
+  ]
+}

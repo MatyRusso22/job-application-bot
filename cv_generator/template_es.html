@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<style>
+    :root {
+        --violet-header: #C6A9DE;
+        --violet-light: #EFE8F7;
+        --text-dark: #1E1E1E;
+        --label-color: #2B2B2B;
+        --divider: #B79ED6;
+    }
+
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        font-family: 'DejaVu Sans', Arial, sans-serif;
+        color: var(--text-dark);
+        margin: 0;
+        font-size: 10.3pt;
+        line-height: 1.35;
+    }
+
+    .header {
+        background: var(--violet-header);
+        text-align: center;
+        padding: 22px 40px 14px 40px;
+    }
+    .header h1 {
+        margin: 0;
+        font-size: 27pt;
+        letter-spacing: 1px;
+        font-weight: 800;
+    }
+    .header .role {
+        font-size: 10.5pt;
+        letter-spacing: 2px;
+        margin-top: 2px;
+        font-weight: 600;
+    }
+    .header .tagline {
+        font-size: 8.7pt;
+        letter-spacing: 1px;
+        margin-top: 6px;
+        font-weight: 600;
+    }
+    .header .contact {
+        margin-top: 10px;
+        font-size: 9pt;
+        font-weight: 600;
+    }
+    .header .contact span { margin: 0 14px; }
+
+    .intro {
+        background: var(--violet-light);
+        padding: 14px 40px;
+        font-size: 9.3pt;
+    }
+    .intro p { margin: 0 0 8px 0; }
+    .intro p:last-child { margin-bottom: 0; }
+
+    .body-wrap {
+        display: flex;
+        padding: 18px 0 24px 0;
+    }
+
+    .col-label {
+        width: 150px;
+        flex-shrink: 0;
+        padding-left: 40px;
+        border-right: 1.5px solid var(--divider);
+        padding-right: 14px;
+    }
+    .col-content {
+        flex: 1;
+        padding-left: 24px;
+        padding-right: 40px;
+    }
+
+    .row {
+        display: flex;
+        margin-bottom: 16px;
+    }
+    .row .label {
+        width: 190px;
+        flex-shrink: 0;
+        padding-left: 40px;
+        padding-right: 10px;
+        font-weight: 800;
+        font-size: 9.3pt;
+        letter-spacing: 0.3px;
+        border-right: 1.5px solid var(--divider);
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+        hyphens: auto;
+    }
+    .row .content {
+        flex: 1;
+        padding-left: 20px;
+        padding-right: 40px;
+        font-size: 9.3pt;
+    }
+
+    .exp-item { margin-bottom: 12px; }
+    .exp-item:last-child { margin-bottom: 0; }
+    .exp-title-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font-weight: 700;
+        font-size: 9.6pt;
+    }
+    .exp-title-line .date { font-weight: 700; font-size: 8.6pt; white-space: nowrap; }
+    .exp-item ul { margin: 4px 0 0 0; padding-left: 16px; }
+    .exp-item li { margin-bottom: 2px; }
+
+    .skills-list { margin: 0; padding: 0; list-style: none; }
+    .skills-list li { font-weight: 700; margin-bottom: 3px; }
+
+    .cert-list { margin: 0; padding: 0; list-style: none; }
+    .cert-list li { margin-bottom: 4px; }
+    .cert-list b { font-weight: 700; }
+
+    .lang-list { margin: 0; padding: 0; list-style: none; }
+    .lang-list li { margin-bottom: 3px; }
+    .lang-list b { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>{{NOMBRE}}</h1>
+    <div class="role">{{TITULO}}</div>
+    <div class="tagline">{{TAGLINE}}</div>
+    <div class="contact">
+        <span>&#128222; {{TELEFONO}}</span>
+        <span>&#9993; {{EMAIL}}</span>
+        <span>&#128205; {{UBICACION}}</span>
+    </div>
+</div>
+
+<div class="intro">
+    {{RESUMEN_PARRAFOS}}
+</div>
+
+<div class="body-wrap" style="flex-direction: column; padding: 0;">
+
+    <div class="row" style="margin-top:18px;">
+        <div class="label">EXPERIENCIA</div>
+        <div class="content">
+            {{EXPERIENCIA}}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">HABILIDADES Y HERRAMIENTAS</div>
+        <div class="content">
+            <ul class="skills-list">
+                {{HABILIDADES}}
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">TECNOLOGÍAS</div>
+        <div class="content">
+            {{TECNOLOGIAS}}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">EDUCACIÓN</div>
+        <div class="content">
+            <b>{{EDU_ANIOS}}</b><br>
+            {{EDU_TITULO}}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">IDIOMAS</div>
+        <div class="content">
+            <ul class="lang-list">
+                {{IDIOMAS}}
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="label">CERTIFICACIONES</div>
+        <div class="content">
+            <ul class="cert-list">
+                {{CERTIFICACIONES}}
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

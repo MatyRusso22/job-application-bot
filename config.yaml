@@ -1,0 +1,91 @@
+# ============================================================
+# Configuración del Job Bot - PLANTILLA GENERAL
+# ============================================================
+# Reemplazá los valores de ejemplo por los tuyos. Ver README.md para la
+# guía completa de puesta en marcha (incluye cómo generar tu propio CV
+# base con ayuda de Claude).
+
+busqueda:
+  keywords:
+    # Reemplazá por las palabras clave de tu propia búsqueda. Ejemplos
+    # para distintas carreras (borralos y poné los tuyos):
+    - "EJEMPLO: abogado laboral"
+    - "EJEMPLO: asesoría legal"
+    - "EJEMPLO: contador"
+
+  ubicacion:
+    # Modalidad "cualquiera" => no filtramos por remoto/híbrido/presencial
+    paises: ["Argentina"]
+    ciudades_preferidas: ["Buenos Aires", "CABA", "Remoto"]
+    modalidad: "cualquiera"   # remoto | hibrido | presencial | cualquiera
+
+  idioma_vacante: "es"        # solo vacantes en español (Argentina/LATAM)
+
+  salario:
+    filtro_estricto: false    # NO descartar vacantes sin salario o por debajo de un mínimo
+    minimo: null               # se muestra si la vacante lo especifica, no filtra
+
+  exclusiones:
+    empresas: []               # ej: ["Empresa X"]
+    palabras_clave_excluir: []  # ej: ["freelance sin relación de dependencia"]
+
+plataformas:
+  linkedin:
+    activo: true
+    requiere_login: true
+    modo_aplicacion: "easy_apply_simple"   # solo Easy Apply de 1-2 pasos; el resto queda para revisión manual
+  indeed:
+    activo: false
+    requiere_login: true
+    modo_aplicacion: "indeed_apply_simple"
+  glassdoor:
+    activo: false
+    requiere_login: true
+    modo_aplicacion: "form_generico"
+  computrabajo:
+    activo: false
+    requiere_login: true
+    modo_aplicacion: "postulacion_1click"
+  bumeran:
+    activo: false
+    requiere_login: true
+    modo_aplicacion: "postulacion_1click"
+  zonajobs:
+    activo: false
+    requiere_login: true
+    modo_aplicacion: "postulacion_1click"
+
+cv:
+  idioma_default: "es"
+  base_json_es: "data/cv_base_es.json"
+  base_json_en: "data/cv_base_en.json"
+  usar_ia_para_overlay: true   # usa la API de Claude para adaptar el resumen/skills por vacante
+
+preguntas:
+  # Auto-respondedor de preguntas de aplicación (Easy Apply, etc).
+  # - false (default, RECOMENDADO para uso general/de terceros): el bot
+  #   NUNCA completa preguntas del empleador. Toda vacante con preguntas
+  #   sin responder queda como "Requiere revisión manual".
+  # - true: además de lo anterior, el bot intenta completar automáticamente
+  #   usando TUS propias respuestas cargadas en banco_respuestas. Si una
+  #   pregunta no matchea ninguna respuesta cargada, sigue quedando para
+  #   revisión manual igual (nunca inventa una respuesta nueva).
+  auto_responder: false
+  banco_respuestas: "data/respuestas.yaml"
+
+navegador:
+  usar_perfil_persistente: true
+  perfil_dir: "browser_profile"   # así tu sesión logueada en LinkedIn/Indeed/etc. persiste entre corridas
+  headless: false                  # en false podés ver qué hace el bot y resolver CAPTCHAs a mano
+
+excel:
+  archivo_salida: "output/postulaciones.xlsx"   # cambiá esto a tu carpeta de Google Drive si la tenés sincronizada, ej: "G:\\Mi unidad\\job-bot\\postulaciones.xlsx"
+  columnas:
+    - "Nombre de publicación"
+    - "Link"
+    - "Ubicación"
+    - "Puesto"
+    - "Salario"
+    - "Plataforma"
+    - "Estado"          # Aplicado / Requiere revisión manual / Descartado
+    - "Fecha"

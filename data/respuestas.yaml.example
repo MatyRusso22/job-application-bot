@@ -1,0 +1,49 @@
+# ============================================================
+# Banco de respuestas para auto-completar preguntas de aplicación
+# ============================================================
+#
+# Este archivo SOLO se usa si en config.yaml activaste:
+#   preguntas:
+#     auto_responder: true
+#
+# Cómo funciona:
+# - "respuestas": lista de preguntas frecuentes con tus respuestas ya
+#   decididas. Cada entrada tiene "patrones" (fragmentos de texto que
+#   podrían aparecer en la pregunta, no hace falta que sea exacto) y
+#   "valor" (lo que el bot va a tipear o seleccionar).
+# - "experiencia_tecnologias": atajo para preguntas tipo "¿Cuántos años de
+#   experiencia tenés con X?" — un diccionario simple de tecnología/skill
+#   -> años, sin tener que escribir un patrón para cada una.
+#
+# IMPORTANTE: si una pregunta no matchea NADA de este archivo, el bot NO
+# inventa una respuesta — la vacante queda para que la completes vos a
+# mano. Este archivo es un ejemplo genérico: reemplazá los valores por
+# los tuyos antes de activar auto_responder.
+
+respuestas:
+  - patrones: ["nivel de inglés", "english proficiency", "level of proficiency in english"]
+    tipo: select
+    valor: "Professional"   # tiene que matchear el texto de una opción real del select (ej "Professional", "Conversational", "Native or bilingual")
+
+  - patrones: ["remuneración pretendida", "salary expectation", "pretensión salarial", "expected salary"]
+    tipo: texto
+    valor: "TU_PRETENSION_SALARIAL_ACA"
+
+  - patrones: ["años de experiencia laboral total", "total years of professional experience"]
+    tipo: texto
+    valor: "TUS_AÑOS_DE_EXPERIENCIA_TOTAL_ACA"
+
+  - patrones: ["disponibilidad para empezar", "notice period", "availability to start"]
+    tipo: texto
+    valor: "Inmediata"
+
+  - patrones: ["modalidad de trabajo preferida", "preferred work arrangement"]
+    tipo: select
+    valor: "Remoto"
+
+# Atajo genérico para "¿Cuántos años de experiencia tenés con X?"
+# Reemplazá esto por tus propias herramientas/skills y años reales.
+experiencia_tecnologias:
+  ejemplo_herramienta_1: 2
+  ejemplo_herramienta_2: 1
+  ejemplo_software_especifico: 0

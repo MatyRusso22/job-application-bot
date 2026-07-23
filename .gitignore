@@ -1,0 +1,32 @@
+# ============================================================
+# Datos sensibles / personales - NUNCA subir esto a un repo público
+# ============================================================
+browser_profile/           # cookies y sesión logueada de LinkedIn/etc.
+data/cv_base_es.json       # tu CV real (copiá cv_base_es.json.example y completalo)
+data/cv_base_en.json
+data/respuestas.yaml       # tus respuestas reales del auto-respondedor
+data/respuestas_*.yaml
+!data/*.example
+
+# ============================================================
+# Salida generada por el bot
+# ============================================================
+output/
+!output/.gitkeep
+
+# ============================================================
+# Entorno Python
+# ============================================================
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+
+# ============================================================
+# Sistema operativo / editor
+# ============================================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
