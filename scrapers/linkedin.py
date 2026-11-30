@@ -17,6 +17,7 @@ IMPORTANTE sobre LinkedIn en particular:
     siempre para aplicación manual.
 """
 
+import re
 from urllib.parse import quote
 from scrapers.base import JobScraper, JobListing
 from scrapers.answer_bank import cargar_banco_respuestas, buscar_respuesta
@@ -31,8 +32,9 @@ class LinkedInScraper(JobScraper):
 
     SEARCH_URL = (
         "https://www.linkedin.com/jobs/search/?keywords={query}"
-        "&location={location}&f_TPR=r604800"  # últimos 7 días
+        "&f_TPR=r604800"  # últimos 7 días
     )
+    CARD_PREFIX = "job-card-component-ref-"
 
     def _guardar_debug_html(self, page, kw: str):
         """Guarda el HTML completo de la página en la primera búsqueda,
@@ -47,12 +49,20 @@ class LinkedInScraper(JobScraper):
     def search(self, page, keywords: list[str], cfg: dict) -> list[JobListing]:
         results = []
         seen_links = set()
-        location = quote(",".join(cfg.get("ciudades_preferidas", ["Argentina"])[:1]))
+        # La búsqueda nueva ignora "location=" en texto libre: usa geoId.
+        geo_id = cfg.get("linkedin_geo_id")
+        if not geo_id:
+            print("[LinkedIn] Falta busqueda.ubicacion.linkedin_geo_id en config.yaml: "
+                  "LinkedIn va a usar la última ubicación de tu cuenta.")
         primera_busqueda = True
 
         for kw in keywords:
             query = quote(kw)
-            url = self.SEARCH_URL.format(query=query, location=location)
+            url = self.SEARCH_URL.format(query=query)
+            if geo_id:
+                url += f"&geoId={geo_id}"
+            if cfg.get("linkedin_solo_easy_apply", True):
+                url += "&f_AL=true"
             self.safe_goto(page, url, wait_until="domcontentloaded")
             page.wait_for_timeout(2500)  # LinkedIn es sensible a navegación rápida
 
@@ -60,15 +70,19 @@ class LinkedInScraper(JobScraper):
                 print(f"[LinkedIn] Checkpoint/CAPTCHA detectado buscando '{kw}'. Deteniendo esta keyword.")
                 continue
 
+            selector_cards = f"[componentkey^='{self.CARD_PREFIX}']"
+            try:
+                page.wait_for_selector(selector_cards, timeout=15000)
+                page.hover(selector_cards)  # el scroll va sobre la lista
+            except Exception:
+                print(f"[LinkedIn] No aparecieron tarjetas para '{kw}'.")
+
             # Scroll para cargar más resultados (lazy load)
-            for _ in range(3):
+            for _ in range(5):
                 page.mouse.wheel(0, 1500)
                 page.wait_for_timeout(800)
 
-            # AJUSTADO con HTML real: la tarjeta es un <li data-occludable-job-id="...">.
-            # Es más confiable que las clases (que LinkedIn cambia seguido) porque
-            # ese atributo de datos nos da directamente el ID de la vacante.
-            cards = page.query_selector_all("li[data-occludable-job-id]")
+            cards = page.query_selector_all(selector_cards)
             print(f"    [debug] '{kw}': {len(cards)} tarjetas crudas encontradas con el selector actual")
 
             if primera_busqueda:
@@ -78,27 +92,18 @@ class LinkedInScraper(JobScraper):
             resultados_antes = len(results)
             for card in cards:
                 try:
-                    job_id = card.get_attribute("data-occludable-job-id")
-                    title_el = card.query_selector("a.job-card-list__title--link")
-                    if not title_el or not job_id:
+                    job_id = card.get_attribute("componentkey")[len(self.CARD_PREFIX):]
+                    if not job_id.isdigit():
                         continue
 
-                    # El <a> tiene un <strong> con el título limpio, y además un
-                    # span "visually-hidden" duplicado que no queremos capturar.
-                    strong_el = title_el.query_selector("strong")
-                    titulo = strong_el.inner_text().strip() if strong_el else title_el.inner_text().strip()
-
-                    # Link canónico sin parámetros de tracking, usando el job_id
                     link = f"https://www.linkedin.com/jobs/view/{job_id}/"
                     if link in seen_links:
                         continue
+
+                    titulo, empresa, ubicacion = self._parsear_texto_card(card.inner_text())
+                    if not titulo:
+                        continue
                     seen_links.add(link)
-
-                    company_el = card.query_selector("div.artdeco-entity-lockup__subtitle span")
-                    empresa = company_el.inner_text().strip() if company_el else ""
-
-                    ubicacion_el = card.query_selector("ul.job-card-container__metadata-wrapper li")
-                    ubicacion = ubicacion_el.inner_text().strip() if ubicacion_el else ""
 
                     results.append(JobListing(
                         titulo_publicacion=f"{titulo} - {empresa}".strip(" -"),
@@ -115,6 +120,21 @@ class LinkedInScraper(JobScraper):
 
         return results
 
+    @staticmethod
+    def _parsear_texto_card(texto: str):
+        """
+        Las clases de la página nueva son generadas, así que leemos el texto
+        visible: título, empresa, ubicación. Descarta líneas repetidas (el
+        título suele venir duplicado para lectores de pantalla).
+        """
+        lineas = []
+        for linea in texto.splitlines():
+            linea = re.sub(r"\s*\((Verified job|Empleo verificado)\)", "", linea).strip(" ·")
+            if linea and linea not in lineas:
+                lineas.append(linea)
+        lineas += [""] * 3
+        return lineas[0], lineas[1], lineas[2]
+
     def apply(self, page, job: JobListing, generar_cv_fn) -> str:
         print(f"    [debug] apply() VERSION-CON-ESPERA-MODAL ejecutándose para {job.link}")
         self.safe_goto(page, job.link, wait_until="domcontentloaded")
@@ -129,11 +149,19 @@ class LinkedInScraper(JobScraper):
         # estable (no lo pueden sacar sin romper el sitio para lectores de
         # pantalla). Contemplamos español e inglés por si la cuenta tiene
         # el idioma de LinkedIn distinto.
+        # Match por prefijo ("Easy Apply to this job") y, como respaldo
+        # independiente del idioma, por el link a /apply de ESTA vacante.
+        job_id = job.link.rstrip("/").split("/")[-1]
         selector_btn = (
-            "a[aria-label='Solicitud sencilla'], button[aria-label='Solicitud sencilla'], "
-            "a[aria-label='Easy Apply'], button[aria-label='Easy Apply']"
+            "a[aria-label^='Solicitud sencilla' i], button[aria-label^='Solicitud sencilla' i], "
+            "a[aria-label^='Easy Apply' i], button[aria-label^='Easy Apply' i], "
+            f"a[href*='/jobs/view/{job_id}/apply']"
         )
         easy_apply_locator = page.locator(selector_btn).first
+        try:
+            easy_apply_locator.wait_for(state="visible", timeout=10000)
+        except Exception:
+            pass
         if easy_apply_locator.count() == 0:
             self._guardar_debug_html_detalle(page, job.link, "linkedin_job_detail_debug.html")
             # No es Easy Apply -> redirige al sitio externo de la empresa.
@@ -143,6 +171,10 @@ class LinkedInScraper(JobScraper):
         # Recién ACÁ, confirmado que es Solicitud sencilla, generamos el CV
         # adaptado a esta vacante puntual (evita generar PDFs de más para
         # vacantes que terminan siendo de aplicación externa).
+        descripcion = page.locator(f"[componentkey='JobDetails_AboutTheJob_{job_id}']")
+        if descripcion.count():
+            job.descripcion = descripcion.first.inner_text().strip()
+
         cv_path = generar_cv_fn()
 
         try:

@@ -18,6 +18,9 @@ busqueda:
     paises: ["Argentina"]
     ciudades_preferidas: ["Buenos Aires", "CABA", "Remoto"]
     modalidad: "cualquiera"   # remoto | hibrido | presencial | cualquiera
+    # LinkedIn: buscá tu ubicación a mano y copiá el número "geoId=" de la URL
+    linkedin_geo_id: null
+    linkedin_solo_easy_apply: true   # false = traer también postulaciones externas
 
   idioma_vacante: "es"        # solo vacantes en español (Argentina/LATAM)
 
